@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>日本交互式旅游地图</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 600px; width: 100%; border-radius: 12px; }
+        .info-panel { padding: 10px; background: white; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <h2>我的日本旅游地图</h2>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 1. 初始化地图，坐标指向日本中心（如东京附近）
+        const map = L.map('map').setView([36.2048, 138.2529], 5);
+
+        // 2. 加载底图 (使用 OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // 3. 模拟一些旅游点数据
+        const travelSpots = [
+            { name: "东京 (Tokyo)", coords: [35.6895, 139.6917], desc: "繁华的首都，融合现代与传统。" },
+            { name: "京都 (Kyoto)", coords: [35.0116, 135.7681], desc: "古色古香的寺庙与艺伎文化。" },
+            { name: "大阪 (Osaka)", coords: [34.6937, 135.5023], desc: "美食之都，道顿堀的繁华。"},
+            { name: "北海道 (Hokkaido)", coords: [43.0642, 141.3469], desc: "雪景、温泉与顶级海鲜。" }
+        ];
+
+        // 4. 将点标记添加到地图并绑定交互
+        travelSpots.forEach(spot => {
+            const marker = L.marker(spot.coords).addTo(map);
+            
+            // 点击弹出气泡
+            marker.bindPopup(`<b>${spot.name}</b><br>${spot.desc}`);
+            
+            // 鼠标悬停效果
+            marker.on('mouseover', function (e) {
+                this.openPopup();
+            });
+        });
+    </script>
+</body>
+</html>
